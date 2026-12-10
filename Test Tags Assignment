@@ -1,0 +1,28 @@
+01 testtags
+
+  
+// On a test
+test('@smoke login should work', async ({ page }) => { ... });
+
+test('login should work', { tag: '@smoke' }, async ({ page }) => { ... });
+
+// On a group of tests
+test.describe('@sanity Login tests', () => { ... });
+
+
+02 sanity test  commend
+
+npx playwright test --list --grep "@sanity"
+
+03 smoke test cases 
+
+# Using multiple --grep flags
+npx playwright test --grep "@sanity" --grep "@smoke"
+
+# Config file (playwright.config.js)
+export default defineConfig({
+  grep: /@sanity|@smoke/,
+});
+
+
+
